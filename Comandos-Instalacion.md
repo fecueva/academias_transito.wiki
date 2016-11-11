@@ -60,21 +60,21 @@ psql -h localhost -U postgres base_practica
 http://bit.ly/2dow3Es
 ```
 
-### EJEMPLO DE COPIAR UNA TABLA "PROVINCIA" CON DELIMITADO DE , : 
+#### EJEMPLO DE COPIAR UNA TABLA "PROVINCIA" CON DELIMITADO DE , : 
 ``` python 
 \COPY provincia(id, nombre) FROM '/home/calosh/Desktop/Practico1/base2.csv' DELIMITER ',' CSV HEADER;
 /home/calosh/Desktop
 ```
-### EJEMPLO POR PARTE DEL DOCENTE:
+#### EJEMPLO POR PARTE DEL DOCENTE:
 ``` python 
 http://bit.ly/2dYpZFy
 ```
 
-###EJEMPLO DE COPIAR UNA TABLA "PERSONAS" CON DELIMITADO DE , : 
+#### EJEMPLO DE COPIAR UNA TABLA "PERSONAS" CON DELIMITADO DE , : 
 ``` python 
 \COPY persons(first_name,last_name,dob,email,la_provincia) FROM '/home/calosh/Desktop/Practico1/base1.csv' DELIMITER ',' CSV HEADER;
 ```
-### CREACION DE UNA TABLA CON NOMBRE PROVINCIA:
+#### CREACION DE UNA TABLA CON NOMBRE PROVINCIA:
 ``` python 
 CREATE TABLE
 provincia
@@ -84,7 +84,7 @@ provincia
 	CONSTRAINT provincia_pkey PRIMARY KEY(id)
 );
 ```
-### CREACION DE UNA TABLA LLAMADA PAIS
+#### CREACION DE UNA TABLA LLAMADA PAIS
 ``` python 
  CREATE TABLE pais                                                                                               (     
    idpais serial NOT NULL,                                                                                                                                                          
@@ -108,37 +108,37 @@ CREATE TABLE
        ON UPDATE NO ACTION ON DELETE NO ACTION
  );
 ```
-### COPIAR LA TABLA PAIS CON UN DELIMITADOR DE , : 
+#### COPIAR LA TABLA PAIS CON UN DELIMITADOR DE , : 
 ``` python 
  \COPY pais(idpais, codpais, despais) FROM '/home/jessica/Documentos/academia/Pais.csv' DELIMITER ',' CSV HEADER;
 ````
-### COPIAR LA TABLA REGION CON UN DELIMITADOR DE , :
+#### COPIAR LA TABLA REGION CON UN DELIMITADOR DE , :
 ``` python
  \COPY region(idregion,codregion, desregion, codpais) FROM '/home/jessica/Documentos/academia/Region.csv' DELIMITER ',' CSV HEADER;
 ```
 
-### GUIA PARA SABER UTILIZAR EL FORMATO MARKDOWN PARA LAS WIKIS : 
+#### GUIA PARA SABER UTILIZAR EL FORMATO MARKDOWN PARA LAS WIKIS : 
 ``` python
 https://guides.github.com/features/mastering-markdown/
 ```
-# INSTALAR LIBRERIAS DE PYTHON
+#### INSTALAR LIBRERIAS DE PYTHON
 ``` python
 sudo apt-get install python-dev
 sudo apt-get install python-setuptools
 ```
 
-###BUSCA LAS DEPENDENCIAS DESDE INTERNET PARA PODER PROCEDER A INSTALARLAS : 
+####BUSCA LAS DEPENDENCIAS DESDE INTERNET PARA PODER PROCEDER A INSTALARLAS : 
 ``` python
 sudo easy_install pip
 ```
 
-### EXPLICACION ENTRE LA DIFERENCIA ENTRE PIP, EASY_INSTALL : 
+#### EXPLICACION ENTRE LA DIFERENCIA ENTRE PIP, EASY_INSTALL : 
 ``` python
 pip --> Instala DEpendencias y sigue instalacion
 easy_install --> Termina instalcion si no se encuentra deoendencias
 ``` python
 
-### DJANGO : 
+#### DJANGO : 
 ``` python
 django.tar.gz
 1 Descomprimir
@@ -146,19 +146,23 @@ django.tar.gz
 	python setup.py install
 ``` python
 
-# VIRTUALIZADOR
+#### VIRTUALIZADOR
 ``` python
 sudo pip install virtualenv
 ```
-# Crear entornos
-# Crear una
+*** ENTORNOS ***
+##### CREACION DE UN ENTORNO
+``` python
 virtualenv /home/calosh/misentornos/entorno
-
-# Activar Entorno Virtual
+```
+#### ACTIVAR EL ENTORNO
+``` python
 source /home/calosh/misentornos/entorno/bin/activate
-
-# DEsactivar
+```
+# DESACTIVAR EL ENTORNO
+``` python
 deactivate
+```
 # instalar controlador de postgresl
 pip install psycopg2
 pip install ipython
