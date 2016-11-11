@@ -4,27 +4,34 @@ sudo apt-get update
 ```
 
 #####  INSTALACION DE POSTGRES: 
+``` python 
 sudo apt-get install postgresql
-
+```
 #####  INSTALACION DEL COMANDO POSTGRES CON VERSION 9.3:
+``` python 
 sudo apt-get install postgresql-server-dev-9.3
-
+```
 #####  ENTRAR AL SQL DE POSTGRES CON SUPER USUSARIO:
+``` python 
 sudo -u postgres psql
-
+```
 #####  CREACION DE UNA CONTRASEÑA PARA POSTGRES:
+``` python 
 postgres=# \password postgres
 "aqui va la contraseña"
-
+```
 #####  LISTAR PROCESOS RELATIVOS A POSTGRESQL:
+``` python 
 ps -ef | grep -i postgres
-
+```
 #####  VER TODOS LOS PROCESOS DE POSTGRES:
+``` python 
 service postgresql status
-
+```
 #####  ESCUCHAR LAS CONEXIONES:
+``` python 
 netstat -anut | grep -i listen
-
+```
 ------------------------------------------------------------------
 ** POSTGRES **
 
