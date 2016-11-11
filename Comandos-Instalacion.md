@@ -134,8 +134,8 @@ sudo easy_install pip
 
 #### EXPLICACION ENTRE LA DIFERENCIA ENTRE PIP, EASY_INSTALL : 
 ``` python
-pip --> Instala DEpendencias y sigue instalacion
-easy_install --> Termina instalcion si no se encuentra deoendencias
+pip --> Instala dependencias y sigue instalacion
+easy_install --> Termina instalacion si no se encuentra las dependencias
 ``` python
 
 #### DJANGO : 
@@ -239,9 +239,12 @@ DATABASES = {
     }
 }
 ```
-#### AGREGAR EL APP EN EL SETTINGS 
+#### AÑADE EL MODELO "mimodelo.py" a las tablas de la base de datos existente 
 ``` python
 python manage.py inspectdb > mimodelo.py
+``` 
+#### AGREGAR EL APP EN EL SETTINGS 
+``` python
 python manage.py startapp autos
 ``` 
 
