@@ -2,7 +2,6 @@
 ``` python 
 sudo apt-get update
 ```
-``
 #####  INSTALACION DE POSTGRES: 
 ``` python 
 sudo apt-get install postgresql
@@ -36,23 +35,30 @@ netstat -anut | grep -i listen
 ***POSTGRES***
 
 #####  ENTRAR A POSTGRES CON SUPER USUARIO:
+``` python 
 sudo -i -u postgres
+```
 #####  ENTRAR AL SQL DE POSTGRES:
+``` python 
 psql
+```
 #####  CREAR UNA BASE DE DATOS CON SU RESPECTIVO DUEÑO:
+``` python 
 create database base_practica with owner=postgres;
-
+```
 #####  SALIR DE LA BASE DE DATOS CREADA Y DE POSTGRES:
+``` python 
 \q
 exit
-
+```
 #####  ENTRAR A LA BASE DE DATOS CREADA EN EL LOCALHOST(SERVIDOR LOCAL):
+``` python 
 psql -h localhost -U postgres base_practica
-
+```
 #####  EJEMPLOS SUBIDOS POR PARTE DEL DOCENTE:
+``` python 
 http://bit.ly/2dow3Es
-
-
+```
 
 \COPY provincia(id, nombre) FROM '/home/calosh/Desktop/Practico1/base2.csv' DELIMITER ',' CSV HEADER;
 /home/calosh/Desktop
