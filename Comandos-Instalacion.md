@@ -1,34 +1,27 @@
 #####  ACTUALIZAR LOS PAQUETES DE UBUNTU : 
 sudo apt-get update
 
-s
-udo apt-get install postgresql
+#####  INSTALACION DE POSTGRES: 
+sudo apt-get install postgresql
 
+#####  INSTALACION DEL COMANDO POSTGRES CON VERSION 9.3:
+sudo apt-get install postgresql-server-dev-9.3
 
-
-sudo apt-get install postgresql-server-dev-9.5
-
-
+#####  ENTRAR AL SQL DE POSTGRES CON SUPER USUSARIO:
 sudo -u postgres psql
 
-
+#####  CREACION DE UNA CONTRASEÑA PARA POSTGRES:
 postgres=# \password postgres
-utpl
+"aqui va la contraseña"
 
-
-	
-
-Listar procesos relativos a postgresq
+#####  LISTAR PROCESOS RELATIVOS A POSTGRESQL:
 ps -ef | grep -i postgres
 
-
-
-Shell
-
+#####  VER TODOS LOS PROCESOS DE POSTGRES:
 service postgresql status
+
+#####  ESCUCHAR LAS CONEXIONES:
 netstat -anut | grep -i listen
-
-
 
 ------------------------------------------------------------------
 sudo -i -u postgres
