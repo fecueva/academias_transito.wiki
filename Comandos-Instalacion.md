@@ -2,7 +2,7 @@
 ``` python 
 sudo apt-get update
 ```
-
+``
 #####  INSTALACION DE POSTGRES: 
 ``` python 
 sudo apt-get install postgresql
