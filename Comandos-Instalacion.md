@@ -1,1 +1,284 @@
-Welcome to the academias_transito wiki!
+## ACTUALIZAR LOS PAQUETES DE UBUNTU : 
+sudo apt-get update
+
+s
+udo apt-get install postgresql
+
+
+
+sudo apt-get install postgresql-server-dev-9.5
+
+
+sudo -u postgres psql
+
+
+postgres=# \password postgres
+utpl
+
+
+	
+
+Listar procesos relativos a postgresq
+ps -ef | grep -i postgres
+
+
+
+Shell
+
+service postgresql status
+netstat -anut | grep -i listen
+
+
+
+------------------------------------------------------------------
+sudo -i -u postgres
+
+psql
+
+create database base_practica with owner=postgres;
+
+\q
+exit
+
+
+
+psql -h localhost -U postgres base_practica
+
+
+http://bit.ly/2dow3Es
+
+
+
+\COPY provincia(id, nombre) FROM '/home/calosh/Desktop/Practico1/base2.csv' DELIMITER ',' CSV HEADER;
+/home/calosh/Desktop
+
+
+http://bit.ly/2dYpZFy
+
+
+\COPY persons(first_name,last_name,dob,email,la_provincia) FROM '/home/calosh/Desktop/Practico1/base1.csv' DELIMITER ',' CSV HEADER;
+
+
+
+-----------
+base_proyecto_demo
+2 entidades
+1...*
+Migrado de datos
+subir al git sql
+
+-------------------------------------------------------------------------------
+
+CREATE TABLE
+provincia
+(
+	id serial NOT NULL,
+	nombre character varying(50),
+	CONSTRAINT provincia_pkey PRIMARY KEY(id)
+);
+
+
+----------
+
+
+CREATE TABLE
+familia
+(
+	id serial NOT NULL,
+	nombre_familia character varying(50),
+	CONSTRAINT familia_pkey PRIMARY KEY(id)
+);
+
+
+CREATE TABLE
+especie
+(
+	id serial NOT NULL,
+	nombre_especie character varying(50),
+	nombre_familia integer,
+	CONSTRAINT especie_pkey PRIMARY KEY(id),
+	CONSTRAINT fk_familia FOREIGN KEY (nombre_familia)
+    	REFERENCES familia (id) MATCH SIMPLE
+		ON UPDATE NO ACTION ON DELETE NO ACTION
+);
+
+
+
+CREATE TABLE
+ave
+(
+	id serial NOT NULL,
+	nombre_especie integer,
+	nombre_comun character varying(50),
+	estado_especie character varying(20),
+	endemismo character varying(50),
+	migracion character varying(50),
+	CONSTRAINT ave_pkey PRIMARY KEY(id),
+	CONSTRAINT fk_especie FOREIGN KEY (nombre_especie)
+    	REFERENCES especie (id) MATCH SIMPLE
+		ON UPDATE NO ACTION ON DELETE NO ACTION
+
+);
+
+
+
+\COPY familia(id, nombre_familia) FROM '/home/calosh/Desktop/Practico1/familia.csv' DELIMITER ',' CSV HEADER;
+
+
+
+https://guides.github.com/features/mastering-markdown/
+
+
+
+
+
+25/10/2016
+----------------------------------
+# Actualizar el sistema operativo
+sudo apt-get update
+# Librerias de python
+sudo apt-get install python-dev
+sudo apt-get install python-setuptools
+
+# Plus adiciona, desarrollo
+sudo apt-get install postgresql-server-dev-9.5
+
+# 
+sudo easy_install pip
+
+
+pip --> Instala DEpendencias y sigue instalacion
+easy_install --> Termina instalcion si no se encuentra deoendencias
+
+django.tar.gz
+1 Descomprimir
+2 cd django/setup.py
+	python setup.py install
+
+# Virtualizador
+sudo pip install virtualenv
+
+# Crear entornos
+# Crear una
+virtualenv /home/calosh/misentornos/entorno
+
+# Activar Entorno Virtual
+source /home/calosh/misentornos/entorno/bin/activate
+
+# DEsactivar
+deactivate
+# instalar controlador de postgresl
+pip install psycopg2
+pip install ipython
+pip install django==1.8
+
+
+mkdir misdjangos/
+django-admin.py startproject miproyecto
+cd miproyecto/
+python manage.py startapp colegio
+
+# ARchivos en colegio
+admin.py  __init__.py  migrations  models.py  tests.py  views.py
+
+
+
+git clone https://git.taw.utpl.edu.ec/reroes/academia31-ejemplo.git
+
+
+
+
+
+
+------------------------------
+1-noviembre-2016
+
+ESTRUCTURA DE UN PROYECTO
+Proyecto --> proyecto --settings, utrls, wsgi.py
+	     manage.py
+	     personal ..
+		models.py
+		view
+		test
+		admin
+		migrations
+
+
+Configuracion settings
+Templates
+
+Urls
+Views
+ 
+Flujo de trabajo de django
+
+
+git clone https://git.taw.utpl.edu.ec/reroes/academia31-ejemplo.git
+
+
+---------------------------------------------------------------------------
+source /home/daniel/Escritorio/entorno1/bin/activate
+cd /home/daniel/Escritorio/entorno1/misdjangos/academia31-ejemplo/proyectoEmpresamo
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+http://127.0.0.1:8000/admin
+mostrar personas http://127.0.0.1:8000/personal/personas
+mostrar provincias http://127.0.0.1:8000/personal/provincias
+
+----------------------------------------------------------------------------
+desde terminal
+psql -U postgres -W -h localhost base_transito < /home/salae/Escritorio/entornos/DB/base-respaldo.sql #importar .sql a una base de datos
+
+psql
+\password postgres #cambiamos clave de un usuario
+create database base_transito with owner=daniel;
+
+
+psql -h localhost -U postgres base_transito #entrar a la base
+\d #ver tabla de una db
+
+select * from vehiculos;
+
+dentro del entorno
+
+django-adimn startproject transito_ec
+cd transito_ec
+
+configuracion del settings
+------------------------
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'NAME': 'base_transito',
+	'USER': 'postgres',
+	'PASSWORD': 'primos14',
+	'HOST': '127.0.0.1',
+	'PORT': '5432',
+    }
+}
+------------------------
+python manage.py inspectdb > mimodelo.py
+python manage.py startapp autos
+agregar el app en el settings
+------------------------
+INSTALLED_APPS = (
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'autos',
+)
+------------------------
+python manage.py makemigrations autos
+python manage.py migrate
+python manage.py createsuperuser
+python manage.py runserver
+
+para evitar problemas agregar un return del def en tods las clses para hacerlas mas descriptivas
+-------------------------------------
+def __unicode__(self):
+	return "%s - %s - %s" %(self.placa, self.modelo, self.idtipov.nombretipov)
+-------------------------------------
