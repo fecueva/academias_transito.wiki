@@ -33,7 +33,7 @@ service postgresql status
 netstat -anut | grep -i listen
 ```
 ------------------------------------------------------------------
-****POSTGRES 
+_****_POSTGRES 
 
 #####  ENTRAR A POSTGRES CON SUPER USUARIO:
 sudo -i -u postgres
