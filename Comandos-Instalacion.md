@@ -1,61 +1,61 @@
-#####  ACTUALIZAR LOS PAQUETES DE UBUNTU : 
+####  ACTUALIZAR LOS PAQUETES DE UBUNTU : 
 ``` python 
 sudo apt-get update
 ```
-#####  INSTALACION DE POSTGRES: 
+####  INSTALACION DE POSTGRES: 
 ``` python 
 sudo apt-get install postgresql
 ```
-#####  INSTALACION DEL COMANDO POSTGRES CON VERSION 9.3:
+####  INSTALACION DEL COMANDO POSTGRES CON VERSION 9.3:
 ``` python 
 sudo apt-get install postgresql-server-dev-9.3
 ```
-#####  ENTRAR AL SQL DE POSTGRES CON SUPER USUSARIO:
+####  ENTRAR AL SQL DE POSTGRES CON SUPER USUSARIO:
 ``` python 
 sudo -u postgres psql
 ```
-#####  CREACION DE UNA CONTRASEÑA PARA POSTGRES:
+####  CREACION DE UNA CONTRASEÑA PARA POSTGRES:
 ``` python 
 postgres=# \password postgres
 "aqui va la contraseña"
 ```
-#####  LISTAR PROCESOS RELATIVOS A POSTGRESQL:
+####  LISTAR PROCESOS RELATIVOS A POSTGRESQL:
 ``` python 
 ps -ef | grep -i postgres
 ```
-#####  VER TODOS LOS PROCESOS DE POSTGRES:
+####  VER TODOS LOS PROCESOS DE POSTGRES:
 ``` python 
 service postgresql status
 ```
-#####  ESCUCHAR LAS CONEXIONES:
+#### ESCUCHAR LAS CONEXIONES:
 ``` python 
 netstat -anut | grep -i listen
 ```
 ------------------------------------------------------------------
 ***POSTGRES***
 
-#####  ENTRAR A POSTGRES CON SUPER USUARIO:
+####  ENTRAR A POSTGRES CON SUPER USUARIO:
 ``` python 
 sudo -i -u postgres
 ```
-#####  ENTRAR AL SQL DE POSTGRES:
+####  ENTRAR AL SQL DE POSTGRES:
 ``` python 
 psql
 ```
-#####  CREAR UNA BASE DE DATOS CON SU RESPECTIVO DUEÑO:
+####  CREAR UNA BASE DE DATOS CON SU RESPECTIVO DUEÑO:
 ``` python 
 create database base_practica with owner=postgres;
 ```
-#####  SALIR DE LA BASE DE DATOS CREADA Y DE POSTGRES:
+####  SALIR DE LA BASE DE DATOS CREADA Y DE POSTGRES:
 ``` python 
 \q
 exit
 ```
-#####  ENTRAR A LA BASE DE DATOS CREADA EN EL LOCALHOST(SERVIDOR LOCAL):
+####  ENTRAR A LA BASE DE DATOS CREADA EN EL LOCALHOST(SERVIDOR LOCAL):
 ``` python 
 psql -h localhost -U postgres base_practica
 ```
-#####  EJEMPLOS SUBIDOS POR PARTE DEL DOCENTE:
+####  EJEMPLOS SUBIDOS POR PARTE DEL DOCENTE:
 ``` python 
 http://bit.ly/2dow3Es
 ```
@@ -94,7 +94,7 @@ provincia
  );
 ```
 
-### CREACION DE UNA TABLA LLAMADA REGION 
+#### CREACION DE UNA TABLA LLAMADA REGION 
 ``` python 
 CREATE TABLE  
  region                                                                                       (                                                                                                                                                               
@@ -151,7 +151,7 @@ django.tar.gz
 sudo pip install virtualenv
 ```
 *** ENTORNOS ***
-##### CREACION DE UN ENTORNO
+#### CREACION DE UN ENTORNO
 ``` python
 virtualenv /home/calosh/misentornos/entorno
 ```
@@ -159,37 +159,35 @@ virtualenv /home/calosh/misentornos/entorno
 ``` python
 source /home/calosh/misentornos/entorno/bin/activate
 ```
-# DESACTIVAR EL ENTORNO
+#### DESACTIVAR EL ENTORNO
 ``` python
 deactivate
 ```
-# instalar controlador de postgresl
+#### INSTALACION DEL CONTROLADOR DE POSTGRESQL 
+``` python
 pip install psycopg2
 pip install ipython
 pip install django==1.8
-
-
+```
+``` python
 mkdir misdjangos/
 django-admin.py startproject miproyecto
 cd miproyecto/
 python manage.py startapp colegio
+```
 
-# ARchivos en colegio
+#### ARCHIVOS ENCONTRADOS EN "COLEGIO"
+``` python
 admin.py  __init__.py  migrations  models.py  tests.py  views.py
+```
 
-
-
+#### CLONAR UN PROYECTO DESDE EL GIT 
+``` python
 git clone https://git.taw.utpl.edu.ec/reroes/academia31-ejemplo.git
+```
 
-
-
-
-
-
-------------------------------
-1-noviembre-2016
-
-ESTRUCTURA DE UN PROYECTO
+***ESTRUCTURA DE UN PROYECTO***
+``` python
 Proyecto --> proyecto --settings, utrls, wsgi.py
 	     manage.py
 	     personal ..
@@ -198,66 +196,56 @@ Proyecto --> proyecto --settings, utrls, wsgi.py
 		test
 		admin
 		migrations
+``` 
 
-
+``` python
 Configuracion settings
 Templates
 
 Urls
 Views
- 
-Flujo de trabajo de django
+ ``` 
 
+#### DESDE EL TERMINAL IMPORTAR SQL A UNA BD
+``` python
+psql -U postgres -W -h localhost base_transito < /home/salae/Escritorio/entornos/DB/base-respaldo.sql 
+```
 
-git clone https://git.taw.utpl.edu.ec/reroes/academia31-ejemplo.git
-
-
----------------------------------------------------------------------------
-source /home/daniel/Escritorio/entorno1/bin/activate
-cd /home/daniel/Escritorio/entorno1/misdjangos/academia31-ejemplo/proyectoEmpresamo
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver
-http://127.0.0.1:8000/admin
-mostrar personas http://127.0.0.1:8000/personal/personas
-mostrar provincias http://127.0.0.1:8000/personal/provincias
-
-----------------------------------------------------------------------------
-desde terminal
-psql -U postgres -W -h localhost base_transito < /home/salae/Escritorio/entornos/DB/base-respaldo.sql #importar .sql a una base de datos
-
-psql
-\password postgres #cambiamos clave de un usuario
-create database base_transito with owner=daniel;
-
-
-psql -h localhost -U postgres base_transito #entrar a la base
-\d #ver tabla de una db
-
+#### CAMBIAR LA CLAVE DE UN USUARIO
+``` python
+\password postgres 
+create database base_transito with owner=salae;
+```
+#### SELECCION DE TABLA EN LA BASE DE DATOS 
+``` python
 select * from vehiculos;
+``` 
 
-dentro del entorno
-
+#### DENTRO DEL ENTORNO
+``` python
 django-adimn startproject transito_ec
 cd transito_ec
-
-configuracion del settings
-------------------------
+```
+#### CONFIGURACION DEL SETTINGS
+``` python
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
         'NAME': 'base_transito',
-	'USER': 'postgres',
-	'PASSWORD': 'primos14',
+	'USER': 'salae',
+	'PASSWORD': 'utplutpl',
 	'HOST': '127.0.0.1',
 	'PORT': '5432',
     }
 }
-------------------------
+```
+#### AGREGAR EL APP EN EL SETTINGS 
+``` python
 python manage.py inspectdb > mimodelo.py
 python manage.py startapp autos
-agregar el app en el settings
-------------------------
+``` 
+
+``` python
 INSTALLED_APPS = (
     'django.contrib.admin',
     'django.contrib.auth',
@@ -267,14 +255,5 @@ INSTALLED_APPS = (
     'django.contrib.staticfiles',
     'autos',
 )
-------------------------
-python manage.py makemigrations autos
-python manage.py migrate
-python manage.py createsuperuser
-python manage.py runserver
+``` 
 
-para evitar problemas agregar un return del def en tods las clses para hacerlas mas descriptivas
--------------------------------------
-def __unicode__(self):
-	return "%s - %s - %s" %(self.placa, self.modelo, self.idtipov.nombretipov)
--------------------------------------
