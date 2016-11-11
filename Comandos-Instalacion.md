@@ -121,31 +121,35 @@ CREATE TABLE
 ``` python
 https://guides.github.com/features/mastering-markdown/
 ```
-
-# Actualizar el sistema operativo
-sudo apt-get update
-# Librerias de python
+# INSTALAR LIBRERIAS DE PYTHON
+``` python
 sudo apt-get install python-dev
 sudo apt-get install python-setuptools
+```
 
-# Plus adiciona, desarrollo
-sudo apt-get install postgresql-server-dev-9.5
-
-# 
+###BUSCA LAS DEPENDENCIAS DESDE INTERNET PARA PODER PROCEDER A INSTALARLAS : 
+``` python
 sudo easy_install pip
+```
 
-
+### EXPLICACION ENTRE LA DIFERENCIA ENTRE PIP, EASY_INSTALL : 
+``` python
 pip --> Instala DEpendencias y sigue instalacion
 easy_install --> Termina instalcion si no se encuentra deoendencias
+``` python
 
+### DJANGO : 
+``` python
 django.tar.gz
 1 Descomprimir
 2 cd django/setup.py
 	python setup.py install
+``` python
 
-# Virtualizador
+# VIRTUALIZADOR
+``` python
 sudo pip install virtualenv
-
+```
 # Crear entornos
 # Crear una
 virtualenv /home/calosh/misentornos/entorno
