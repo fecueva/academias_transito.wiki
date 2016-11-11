@@ -60,26 +60,22 @@ psql -h localhost -U postgres base_practica
 http://bit.ly/2dow3Es
 ```
 
+### EJEMPLO DE COPIAR UNA TABLA "PROVINCIA" CON DELIMITADO DE , : 
+``` python 
 \COPY provincia(id, nombre) FROM '/home/calosh/Desktop/Practico1/base2.csv' DELIMITER ',' CSV HEADER;
 /home/calosh/Desktop
-
-
+```
+### EJEMPLO POR PARTE DEL DOCENTE:
+``` python 
 http://bit.ly/2dYpZFy
+```
 
-
+###EJEMPLO DE COPIAR UNA TABLA "PERSONAS" CON DELIMITADO DE , : 
+``` python 
 \COPY persons(first_name,last_name,dob,email,la_provincia) FROM '/home/calosh/Desktop/Practico1/base1.csv' DELIMITER ',' CSV HEADER;
-
-
-
------------
-base_proyecto_demo
-2 entidades
-1...*
-Migrado de datos
-subir al git sql
-
--------------------------------------------------------------------------------
-
+```
+### CREACION DE UNA TABLA CON NOMBRE PROVINCIA:
+``` python 
 CREATE TABLE
 provincia
 (
@@ -87,64 +83,45 @@ provincia
 	nombre character varying(50),
 	CONSTRAINT provincia_pkey PRIMARY KEY(id)
 );
+```
+### CREACION DE UNA TABLA LLAMADA PAIS
+``` python 
+ CREATE TABLE pais                                                                                               (     
+   idpais serial NOT NULL,                                                                                                                                                          
+   codpais serial NOT NULL,
+   despais character varying(15),
+   CONSTRAINT pais_pkey PRIMARY KEY (idpais)
+ );
+```
 
+### CREACION DE UNA TABLA LLAMADA REGION 
+``` python 
+CREATE TABLE  
+ region                                                                                       (                                                                                                                                                               
+   idregion serial NOT NULL,
+   codregion serial NOT NULL,
+   desregion character varying(50),
+   idpais serial NOT NULL,
+   CONSTRAINT region_pkey PRIMARY KEY (idregion),
+   CONSTRAINT codpais_fkey FOREIGN KEY (idpais)
+       REFERENCES pais (idpais) MATCH SIMPLE
+       ON UPDATE NO ACTION ON DELETE NO ACTION
+ );
+```
+### COPIAR LA TABLA PAIS CON UN DELIMITADOR DE , : 
+``` python 
+ \COPY pais(idpais, codpais, despais) FROM '/home/jessica/Documentos/academia/Pais.csv' DELIMITER ',' CSV HEADER;
+````
+### COPIAR LA TABLA REGION CON UN DELIMITADOR DE , :
+``` python
+ \COPY region(idregion,codregion, desregion, codpais) FROM '/home/jessica/Documentos/academia/Region.csv' DELIMITER ',' CSV HEADER;
+```
 
-----------
-
-
-CREATE TABLE
-familia
-(
-	id serial NOT NULL,
-	nombre_familia character varying(50),
-	CONSTRAINT familia_pkey PRIMARY KEY(id)
-);
-
-
-CREATE TABLE
-especie
-(
-	id serial NOT NULL,
-	nombre_especie character varying(50),
-	nombre_familia integer,
-	CONSTRAINT especie_pkey PRIMARY KEY(id),
-	CONSTRAINT fk_familia FOREIGN KEY (nombre_familia)
-    	REFERENCES familia (id) MATCH SIMPLE
-		ON UPDATE NO ACTION ON DELETE NO ACTION
-);
-
-
-
-CREATE TABLE
-ave
-(
-	id serial NOT NULL,
-	nombre_especie integer,
-	nombre_comun character varying(50),
-	estado_especie character varying(20),
-	endemismo character varying(50),
-	migracion character varying(50),
-	CONSTRAINT ave_pkey PRIMARY KEY(id),
-	CONSTRAINT fk_especie FOREIGN KEY (nombre_especie)
-    	REFERENCES especie (id) MATCH SIMPLE
-		ON UPDATE NO ACTION ON DELETE NO ACTION
-
-);
-
-
-
-\COPY familia(id, nombre_familia) FROM '/home/calosh/Desktop/Practico1/familia.csv' DELIMITER ',' CSV HEADER;
-
-
-
+### GUIA PARA SABER UTILIZAR EL FORMATO MARKDOWN PARA LAS WIKIS : 
+``` python
 https://guides.github.com/features/mastering-markdown/
+```
 
-
-
-
-
-25/10/2016
-----------------------------------
 # Actualizar el sistema operativo
 sudo apt-get update
 # Librerias de python
