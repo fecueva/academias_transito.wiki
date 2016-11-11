@@ -1,4 +1,4 @@
-## ACTUALIZAR LOS PAQUETES DE UBUNTU : 
+#####  ACTUALIZAR LOS PAQUETES DE UBUNTU : 
 sudo apt-get update
 
 s
