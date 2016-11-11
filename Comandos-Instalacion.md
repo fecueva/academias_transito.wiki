@@ -24,20 +24,23 @@ service postgresql status
 netstat -anut | grep -i listen
 
 ------------------------------------------------------------------
+** POSTGRES **
+
+#####  ENTRAR A POSTGRES CON SUPER USUARIO:
 sudo -i -u postgres
-
+#####  ENTRAR AL SQL DE POSTGRES:
 psql
-
+#####  CREAR UNA BASE DE DATOS CON SU RESPECTIVO DUEÑO:
 create database base_practica with owner=postgres;
 
+#####  SALIR DE LA BASE DE DATOS CREADA Y DE POSTGRES:
 \q
 exit
 
-
-
+#####  ENTRAR A LA BASE DE DATOS CREADA EN EL LOCALHOST(SERVIDOR LOCAL):
 psql -h localhost -U postgres base_practica
 
-
+#####  EJEMPLOS SUBIDOS POR PARTE DEL DOCENTE:
 http://bit.ly/2dow3Es
 
 
