@@ -1,5 +1,7 @@
 #####  ACTUALIZAR LOS PAQUETES DE UBUNTU : 
+´´´ python 
 sudo apt-get update
+´´´
 
 #####  INSTALACION DE POSTGRES: 
 sudo apt-get install postgresql
